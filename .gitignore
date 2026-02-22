@@ -1,0 +1,32 @@
+# Flutter
+.dart_tool/
+.packages
+build/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.*
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase (자동 생성 파일은 제외, firebase_options.dart는 포함해도 됨)
+# lib/firebase_options.dart
+
+# Coverage
+coverage/
+
+# Generated
+*.g.dart
+*.freezed.dart

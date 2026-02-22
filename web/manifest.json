@@ -1,0 +1,8 @@
+{
+    "name": "윷놀이",
+    "short_name": "윷놀이",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#E8DCC8",
+    "theme_color": "#5D4E37"
+}

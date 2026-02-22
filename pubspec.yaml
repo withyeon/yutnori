@@ -1,0 +1,30 @@
+# 전통 윷놀이(Yutnori) 실시간 온라인 멀티플레이 웹 게임
+# Flutter Web + Firebase
+name: yutnori
+description: 정석 규칙의 전통 윷놀이 실시간 멀티플레이 웹 게임
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 상태 관리
+  provider: ^6.1.1
+  # Firebase
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0
+  cloud_firestore: ^4.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  flutterfire_cli: ^0.2.0
+
+flutter:
+  uses-material-design: true
+  # assets:
+  #   - assets/images/
