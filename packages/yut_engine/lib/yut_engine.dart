@@ -1,0 +1,9 @@
+/// 윷놀이 규칙 엔진.
+library;
+
+export 'src/board.dart';
+export 'src/engine.dart';
+export 'src/rules.dart';
+export 'src/state.dart';
+export 'src/throw.dart';
+export 'src/yut.dart';

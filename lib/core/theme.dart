@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 한국 전통 테마: 나무 질감을 살린 차분하고 고급스러운 색상
 /// 주의: 쨍한 빨간색 계열은 사용하지 않음
@@ -20,11 +20,14 @@ class AppTheme {
   static const Color textSecondary = Color(0xFF5D4E37);
   static const Color textOnDark = Color(0xFFE8DCC8);
 
-  /// 말/캐릭터 색 (차분한 톤)
-  static const Color pieceBlue = Color(0xFF4A6FA5);
-  static const Color pieceGreen = Color(0xFF4A7C59);
-  static const Color pieceAmber = Color(0xFFB8860B);
-  static const Color pieceBrown = Color(0xFF8B6914);
+  /// 팀 색. 청·홍·녹·황 순서이고, 채도를 낮춘 차분한 톤이다.
+  static const List<Color> teamColors = [
+    Color(0xFF3F68A8),
+    Color(0xFFB5524A),
+    Color(0xFF3F7D56),
+    Color(0xFFC9962B),
+  ];
+  static const List<String> teamNames = ['청팀', '홍팀', '녹팀', '황팀'];
 
   static ThemeData get theme {
     return ThemeData(
@@ -45,7 +48,7 @@ class AppTheme {
         foregroundColor: textOnDark,
         elevation: 0,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: woodLight,
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
