@@ -8,10 +8,13 @@ import 'throw_area.dart';
 
 /// 게임 한 판의 화면. 어떤 모드든 [GameController]만 본다.
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key, required this.create});
+  const GameScreen({super.key, required this.create, this.canRestart = true});
 
   /// 새 판을 만든다. 다시 하기에서도 부른다.
   final GameController Function() create;
+
+  /// 끝난 뒤 같은 설정으로 다시 할 수 있는지. 온라인 방은 다시 만들어야 한다.
+  final bool canRestart;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -101,10 +104,11 @@ class _GameScreenState extends State<GameScreen> {
             onPressed: () => Navigator.pop(context, false),
             child: const Text('처음으로'),
           ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('다시 하기'),
-          ),
+          if (widget.canRestart)
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('다시 하기'),
+            ),
         ],
       ),
     );

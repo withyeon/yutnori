@@ -2,10 +2,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
 import '../../widgets/wood_card.dart';
+import '../../online/backend.dart';
+import '../online/online_lobby_screen.dart';
 import '../setup/setup_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.backend});
+
+  /// 온라인 서버. 연결돼 있지 않으면 null이고 온라인 방은 막아 둔다.
+  final GameBackend? backend;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +53,18 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const _ModeCard(title: '온라인 친구 방', subtitle: '준비 중'),
+                _ModeCard(
+                  title: '온라인 친구 방',
+                  subtitle: backend == null ? '준비 중' : '방 코드로 친구를 초대합니다',
+                  onTap: backend == null
+                      ? null
+                      : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                OnlineLobbyScreen(backend: backend!),
+                          ),
+                        ),
+                ),
               ],
             ),
           ),

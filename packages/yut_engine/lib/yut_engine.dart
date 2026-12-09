@@ -3,6 +3,7 @@ library;
 
 export 'src/ai.dart';
 export 'src/board.dart';
+export 'src/codec.dart';
 export 'src/engine.dart';
 export 'src/rules.dart';
 export 'src/state.dart';

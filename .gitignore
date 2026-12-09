@@ -30,3 +30,6 @@ coverage/
 # Generated
 *.g.dart
 *.freezed.dart
+
+# Supabase CLI
+supabase/.temp/

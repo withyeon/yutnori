@@ -57,6 +57,34 @@ abstract class GameController extends ChangeNotifier {
   Future<void> move(MoveOption option);
 }
 
+/// 일어난 일을 화면에 보여 줄 짧은 문구로 바꾼다.
+String? describeEvents(List<GameEvent> events, List<TeamInfo> teams) {
+  final parts = <String>[];
+  for (final e in events) {
+    switch (e) {
+      case ThrownEvent(:final outcome) when outcome.isNak:
+        parts.add('낙! 이번 던지기는 무효');
+      case CapturedEvent(:final team, :final count):
+        parts.add('${teams[team].name} 말 ${count > 1 ? '$count개를 ' : ''}잡았다');
+      case ExtraThrowEvent():
+        parts.add('한 번 더');
+      case DiscardedEvent(:final results):
+        parts.add(
+          '${results.map((r) => r.label).join('·')}: 쓸 수 있는 말이 없어 넘어갑니다',
+        );
+      case MovedEvent(:final option) when option.finishes:
+        parts.add('말 ${option.count > 1 ? '${option.count}개가 ' : ''}났다');
+      case MovedEvent(:final option) when option.joins:
+        parts.add('업었다');
+      case WonEvent(:final team):
+        parts.add('${teams[team].name} 승리');
+      default:
+        break;
+    }
+  }
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
 /// 한 기기에서 돌려 가며 하는 판.
 class LocalGameController extends GameController {
   LocalGameController({
@@ -162,7 +190,7 @@ class LocalGameController extends GameController {
 
   void _commit(ApplyResult result) {
     _state = result.state;
-    _message = _describe(result.events);
+    _message = describeEvents(result.events, teams);
     _busy = false;
     _notify();
     _runAiIfNeeded();
@@ -185,33 +213,6 @@ class LocalGameController extends GameController {
       );
       await _move(option);
     }
-  }
-
-  String? _describe(List<GameEvent> events) {
-    final parts = <String>[];
-    for (final e in events) {
-      switch (e) {
-        case ThrownEvent(:final outcome) when outcome.isNak:
-          parts.add('낙! 이번 던지기는 무효');
-        case CapturedEvent(:final team, :final count):
-          parts.add('${teams[team].name} 말 ${count > 1 ? '$count개를 ' : ''}잡았다');
-        case ExtraThrowEvent():
-          parts.add('한 번 더');
-        case DiscardedEvent(:final results):
-          parts.add(
-            '${results.map((r) => r.label).join('·')}: 쓸 수 있는 말이 없어 넘어갑니다',
-          );
-        case MovedEvent(:final option) when option.finishes:
-          parts.add('말 ${option.count > 1 ? '${option.count}개가 ' : ''}났다');
-        case MovedEvent(:final option) when option.joins:
-          parts.add('업었다');
-        case WonEvent(:final team):
-          parts.add('${teams[team].name} 승리');
-        default:
-          break;
-      }
-    }
-    return parts.isEmpty ? null : parts.join(' · ');
   }
 
   void _notify() {
