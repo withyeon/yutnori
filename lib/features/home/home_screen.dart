@@ -38,7 +38,15 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const _ModeCard(title: 'AI와 대전', subtitle: '준비 중'),
+                _ModeCard(
+                  title: 'AI와 대전',
+                  subtitle: '쉬움·보통·어려움, AI 1~3명',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SetupScreen(vsAi: true),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 12),
                 const _ModeCard(title: '온라인 친구 방', subtitle: '준비 중'),
               ],

@@ -406,6 +406,8 @@ class _Panel extends StatelessWidget {
     final String hint;
     if (state.phase == Phase.finished) {
       hint = '게임이 끝났습니다';
+    } else if (!c.localTurn) {
+      hint = '${c.teams[state.team].name} 차례입니다. 잠시 기다려 주세요';
     } else if (c.busy) {
       hint = ' ';
     } else if (state.phase == Phase.throwing) {

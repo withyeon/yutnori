@@ -1,6 +1,7 @@
 /// 윷놀이 규칙 엔진.
 library;
 
+export 'src/ai.dart';
 export 'src/board.dart';
 export 'src/engine.dart';
 export 'src/rules.dart';

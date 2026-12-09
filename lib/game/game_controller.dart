@@ -63,17 +63,30 @@ class LocalGameController extends GameController {
     required RuleSet rules,
     required List<int> seatTeams,
     required this.teams,
+    this.aiSeats = const {},
     Random? random,
     this.throwDuration = const Duration(milliseconds: 1100),
     this.stepDuration = const Duration(milliseconds: 220),
+    this.aiDelay = const Duration(milliseconds: 700),
   }) : _state = GameState.initial(rules: rules, seatTeams: seatTeams),
-       _thrower = YutThrower(rules, random);
+       _thrower = YutThrower(rules, random),
+       _aiRandom = random ?? Random() {
+    _runAiIfNeeded();
+  }
 
   @override
   final List<TeamInfo> teams;
   final Duration throwDuration;
   final Duration stepDuration;
+
+  /// AI가 두는 자리와 난이도. 나머지 자리는 이 기기에서 사람이 둔다.
+  final Map<int, AiLevel> aiSeats;
+
+  /// AI가 던지거나 두기 전에 뜸을 들이는 시간.
+  final Duration aiDelay;
   final YutThrower _thrower;
+  final Random _aiRandom;
+  bool _aiScheduled = false;
 
   GameState _state;
   ThrowOutcome? _lastThrow;
@@ -94,13 +107,22 @@ class LocalGameController extends GameController {
   @override
   bool get busy => _busy;
   @override
-  bool get localTurn => _state.phase != Phase.finished;
+  bool get localTurn =>
+      _state.phase != Phase.finished && !aiSeats.containsKey(_state.seat);
   @override
   String? get message => _message;
 
   @override
   Future<void> throwYut() async {
-    if (!canThrow) return;
+    if (canThrow) await _throw();
+  }
+
+  @override
+  Future<void> move(MoveOption option) async {
+    if (!busy && localTurn && state.phase == Phase.moving) await _move(option);
+  }
+
+  Future<void> _throw() async {
     _busy = true;
     _message = null;
     _lastThrow = _thrower.throwSticks();
@@ -110,9 +132,7 @@ class LocalGameController extends GameController {
     _commit(apply(_state, ThrowAction(_lastThrow!)));
   }
 
-  @override
-  Future<void> move(MoveOption option) async {
-    if (busy || state.phase != Phase.moving) return;
+  Future<void> _move(MoveOption option) async {
     _busy = true;
     _message = null;
     final team = _state.team;
@@ -145,6 +165,26 @@ class LocalGameController extends GameController {
     _message = _describe(result.events);
     _busy = false;
     _notify();
+    _runAiIfNeeded();
+  }
+
+  /// 지금 차례가 AI면 잠깐 뒤에 던지거나 둔다.
+  Future<void> _runAiIfNeeded() async {
+    final level = aiSeats[_state.seat];
+    if (level == null || _state.phase == Phase.finished || _aiScheduled) return;
+    _aiScheduled = true;
+    await Future<void>.delayed(aiDelay);
+    _aiScheduled = false;
+    if (_disposed || _busy) return;
+    if (_state.phase == Phase.throwing) {
+      await _throw();
+    } else if (_state.phase == Phase.moving) {
+      final action = chooseMove(_state, level, random: _aiRandom);
+      final option = legalMoves(_state).firstWhere(
+        (o) => o.result == action.result && o.fromNode == action.fromNode,
+      );
+      await _move(option);
+    }
   }
 
   String? _describe(List<GameEvent> events) {
