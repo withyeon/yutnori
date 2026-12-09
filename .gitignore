@@ -33,3 +33,7 @@ coverage/
 
 # Supabase CLI
 supabase/.temp/
+
+# Vercel 빌드에서 받는 Flutter SDK
+.flutter-sdk/
+.vercel/
